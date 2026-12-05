@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 import pytest
+
 from tests.factories import mark, questionnaire
 from tests.verified_titles import VERIFIED_TITLES
-
 from ztid.catalog import load_mappings, load_pillar
 from ztid.cli import main
 from ztid.crosswalk import crosswalk
