@@ -1,0 +1,582 @@
+# Identity pillar criteria for the reference toolkit.
+# Stage statements are transcriptions of CISA Zero Trust Maturity Model Version 2.0,
+# Table 2 (April 2023), with line-break hyphens rejoined. "Agency" is CISA's word.
+# Indicators are this toolkit's questionnaire. They are not CISA text.
+# A stage is credited only when its indicators and every lower stage's indicators
+# are all answered yes. Indicators are capabilities a higher stage still has.
+# Where Table 2 describes a limitation ("only" on-premises stores; privileged users
+# still manual), the indicator does not require that limitation to remain.
+
+pillar:
+  id: identity
+  name: Identity
+  definition: >-
+    An identity refers to an attribute or set of attributes that uniquely
+    describes an agency user or entity, including non-person entities.
+  definition_citation: >-
+    CISA Zero Trust Maturity Model Version 2.0, Section 5.1 (April 2023).
+  document_citation: >-
+    Cybersecurity and Infrastructure Security Agency, Zero Trust Maturity Model,
+    Version 2.0, April 2023.
+    https://www.cisa.gov/sites/default/files/2023-04/CISA_Zero_Trust_Maturity_Model_Version_2_508c.pdf
+  guiding_criteria:
+    - stage: traditional
+      paraphrase: >-
+        Manual lifecycles and attribute assignment, static policy, pillar-by-pillar
+        enforcement, least privilege set at provisioning, and limited correlation
+        of logs and telemetry.
+    - stage: initial
+      paraphrase: >-
+        Automation of lifecycles and policy has started, some external systems are
+        integrated, least privilege can change after provisioning, and internal
+        visibility is aggregated.
+    - stage: advanced
+      paraphrase: >-
+        Lifecycle and policy controls are automated where they apply, visibility
+        and identity are centralized, enforcement crosses pillars, and least
+        privilege changes with risk and posture.
+    - stage: optimal
+      paraphrase: >-
+        Lifecycles are just-in-time, least privilege is dynamic, monitoring is
+        continuous, and situational awareness is enterprise-wide.
+  guiding_criteria_citation: >-
+    Paraphrase of the stage guiding criteria in CISA ZTMM v2.0, Section 5.
+    The function scores below use Table 2 statements, not these paraphrases.
+
+functions:
+  - id: authentication
+    name: Authentication
+    kind: pillar
+    summary: >-
+      How the agency authenticates users and non-person entities, from static
+      passwords or MFA through phishing-resistant and continuous validation.
+    reading_note: >-
+      Advanced is the stage at which the agency begins phishing-resistant MFA
+      for identities, including an initial passwordless FIDO2 or PIV
+      implementation. It does not mean every account is already passwordless.
+      Optimal is continuous validation with phishing-resistant MFA, not only
+      at the initial grant. CISA footnote 22 points to FIDO2 and WebAuthn;
+      footnote 23 points to PIV.
+    criteria:
+      traditional: >-
+        Agency authenticates identity using either passwords or multi-factor
+        authentication (MFA) with static access for entity identity.
+      initial: >-
+        Agency authenticates identity using MFA, which may include passwords as
+        one factor and requires validation of multiple entity attributes
+        (e.g., locale or activity).
+      advanced: >-
+        Agency begins to authenticate all identity using phishing-resistant MFA
+        and attributes, including initial implementation of passwordless MFA
+        via FIDO2 or PIV.
+      optimal: >-
+        Agency continuously validates identity with phishing-resistant MFA, not
+        just when access is initially granted.
+    indicators:
+      - id: auth-traditional-authenticator
+        stage: traditional
+        prompt: >-
+          Are users and non-person entities authenticated with a password, MFA,
+          or both before they access enterprise resources?
+      - id: auth-traditional-not-location-only
+        stage: traditional
+        prompt: >-
+          Is that authentication based on the authenticator, rather than on
+          network location alone?
+      - id: auth-initial-mfa
+        stage: initial
+        prompt: >-
+          Is MFA required for organizational users who access enterprise
+          resources, even if a password is still one of the factors?
+      - id: auth-initial-attributes
+        stage: initial
+        prompt: >-
+          Does authentication validate more than one entity attribute beyond
+          the authenticator itself, such as locale or activity?
+      - id: auth-advanced-phishing-resistant
+        stage: advanced
+        prompt: >-
+          Is phishing-resistant MFA (for example FIDO2/WebAuthn or PIV) in
+          production use for at least one in-scope population, beyond a lab
+          demonstration?
+      - id: auth-advanced-all-identities
+        stage: advanced
+        prompt: >-
+          Has the agency started a defined effort to authenticate all
+          identities with phishing-resistant MFA, even if coverage is not
+          finished?
+      - id: auth-advanced-passwordless
+        stage: advanced
+        prompt: >-
+          Is passwordless MFA via FIDO2 or PIV in initial production use for
+          an in-scope population?
+      - id: auth-optimal-continuous
+        stage: optimal
+        prompt: >-
+          Is identity validated again with phishing-resistant MFA during
+          access, and not only when access is first granted?
+      - id: auth-optimal-session-response
+        stage: optimal
+        prompt: >-
+          Can that later validation restrict or end the session when policy
+          says the initial grant is no longer sufficient?
+
+  - id: identity_stores
+    name: Identity Stores
+    kind: pillar
+    summary: >-
+      Where identities live, and how far self-managed and hosted stores are
+      integrated across environments and partners.
+    reading_note: >-
+      Table 2 describes Traditional as self-managed on-premises stores only.
+      The Traditional indicator asks whether an authoritative store exists, so
+      a later hosted or integrated store still satisfies it. "Only on-premises"
+      is the published picture of that stage, not a limitation higher stages
+      must keep.
+    criteria:
+      traditional: >-
+        Agency only uses self-managed, on-premises (i.e., planned, deployed,
+        and maintained by agency) identity stores.
+      initial: >-
+        Agency has a combination of self-managed identity stores and hosted
+        identity store(s) (e.g., cloud or other agency) with minimal
+        integration between the store(s) (e.g., Single Sign-on).
+      advanced: >-
+        Agency begins to securely consolidate and integrate some self-managed
+        and hosted identity stores.
+      optimal: >-
+        Agency securely integrates their identity stores across all partners
+        and environments as appropriate.
+    indicators:
+      - id: stores-traditional-authoritative
+        stage: traditional
+        prompt: >-
+          Is there an authoritative identity store for agency users and
+          entities, whether the agency operates it or a host does?
+      - id: stores-initial-mixed
+        stage: initial
+        prompt: >-
+          Are both self-managed stores and hosted stores (cloud or another
+          agency) in use?
+      - id: stores-initial-integration
+        stage: initial
+        prompt: >-
+          Is there at least minimal integration between those stores, such as
+          single sign-on to some applications?
+      - id: stores-advanced-consolidate
+        stage: advanced
+        prompt: >-
+          Has the agency begun securely consolidating self-managed and hosted
+          identity stores, rather than leaving them as permanent parallel silos?
+      - id: stores-advanced-integrate
+        stage: advanced
+        prompt: >-
+          Does that work integrate identity attributes between some stores,
+          rather than only redirecting sign-on?
+      - id: stores-optimal-partners
+        stage: optimal
+        prompt: >-
+          Are the identity stores the agency relies on securely integrated
+          across the partners and environments where integration is appropriate?
+      - id: stores-optimal-consumable
+        stage: optimal
+        prompt: >-
+          Can an application in those environments consume the integrated
+          enterprise identity instead of a local account?
+
+  - id: risk_assessments
+    name: Risk Assessments
+    kind: pillar
+    summary: >-
+      How the agency judges the likelihood that an identity is compromised,
+      from limited determinations to real-time continuous analysis.
+    reading_note: ""
+    criteria:
+      traditional: >-
+        Agency makes limited determinations for identity risk (i.e., likelihood
+        that an identity is compromised).
+      initial: >-
+        Agency determines identity risk using manual methods and static rules
+        to support visibility.
+      advanced: >-
+        Agency determines identity risk with some automated analysis and
+        dynamic rules to inform access decisions and response activities.
+      optimal: >-
+        Agency determines identity risk in real time based on continuous
+        analysis and dynamic rules to deliver ongoing protection.
+    indicators:
+      - id: risk-traditional-determination
+        stage: traditional
+        prompt: >-
+          Does the agency make a determination of identity risk — the
+          likelihood an identity is compromised — before or when it grants
+          access, even if that determination is limited?
+      - id: risk-initial-manual
+        stage: initial
+        prompt: >-
+          Can an analyst review identity risk through a defined manual
+          procedure?
+      - id: risk-initial-static-rules
+        stage: initial
+        prompt: >-
+          Do static rules make identity risk visible, for example a defined
+          list of conditions that flag an account?
+      - id: risk-advanced-automated
+        stage: advanced
+        prompt: >-
+          Is some identity-risk analysis automated in production?
+      - id: risk-advanced-access-decisions
+        stage: advanced
+        prompt: >-
+          Do dynamic rules inform access decisions?
+      - id: risk-advanced-response
+        stage: advanced
+        prompt: >-
+          Do dynamic rules inform response activities, such as step-up,
+          restriction, or disablement?
+      - id: risk-optimal-realtime
+        stage: optimal
+        prompt: >-
+          Is identity risk determined in real time from continuous analysis,
+          rather than from a periodic review alone?
+      - id: risk-optimal-ongoing
+        stage: optimal
+        prompt: >-
+          Is that real-time determination used to keep protection in place
+          after the initial access decision?
+
+  - id: access_management
+    name: Access Management
+    kind: pillar
+    summary: >-
+      How access is authorized and how long it lasts, from standing access
+      with periodic review to automated just-in-time and just-enough access.
+    reading_note: >-
+      Table 2's Advanced sentence uses the singular "privileged access
+      request." Initial uses the plural "requests." The indicators cover the
+      same idea: privileged access is included, not exempt.
+    criteria:
+      traditional: >-
+        Agency authorizes permanent access with periodic review for both
+        privileged and unprivileged accounts.
+      initial: >-
+        Agency authorizes access, including for privileged access requests,
+        that expires with automated review.
+      advanced: >-
+        Agency authorizes need-based and session-based access, including for
+        privileged access request, that is tailored to actions and resources.
+      optimal: >-
+        Agency uses automation to authorize just-in-time and just-enough
+        access tailored to individual actions and individual resource needs.
+    indicators:
+      - id: access-traditional-authorized
+        stage: traditional
+        prompt: >-
+          Is access for both privileged and unprivileged accounts authorized
+          through a defined process?
+      - id: access-traditional-periodic-review
+        stage: traditional
+        prompt: >-
+          Is authorized access reviewed on a periodic cycle?
+      - id: access-initial-expires
+        stage: initial
+        prompt: >-
+          Does authorized access expire, including access that came from a
+          privileged access request?
+      - id: access-initial-automated-review
+        stage: initial
+        prompt: >-
+          Is the review that removes or renews expiring access automated,
+          rather than only a calendar reminder worked by hand?
+      - id: access-advanced-session
+        stage: advanced
+        prompt: >-
+          Is access, including privileged access, authorized for a need and a
+          session rather than left as a standing grant?
+      - id: access-advanced-tailored
+        stage: advanced
+        prompt: >-
+          Is that authorization tailored to the actions and the resources
+          involved?
+      - id: access-optimal-jit
+        stage: optimal
+        prompt: >-
+          Does automation authorize just-in-time access for the individual
+          action?
+      - id: access-optimal-jea
+        stage: optimal
+        prompt: >-
+          Does automation authorize just-enough access for the individual
+          resource the action needs?
+
+  - id: visibility_analytics
+    name: Visibility and Analytics
+    kind: cross_cutting
+    summary: >-
+      Identity-context visibility from CISA ZTMM v2.0 Table 2: activity logs,
+      analysis, and behavior-based situational awareness.
+    reading_note: >-
+      These rows are the identity-context visibility capability in Table 2.
+      CISA also publishes enterprise-wide cross-cutting rows in Table 7. This
+      toolkit scores the identity-context rows only.
+    criteria:
+      traditional: >-
+        Agency collects user and entity activity logs, especially for
+        privileged credentials, and performs some routine manual analysis.
+      initial: >-
+        Agency collects user and entity activity logs and performs routine
+        manual analysis and some automated analysis, with limited correlation
+        between log types.
+      advanced: >-
+        Agency performs automated analysis across some user and entity activity
+        log types and augments collection to address gaps in visibility.
+      optimal: >-
+        Agency maintains comprehensive visibility and situational awareness
+        across enterprise by performing automated analysis over user activity
+        log types, including behavior-based analytics.
+    indicators:
+      - id: visibility-traditional-logs
+        stage: traditional
+        prompt: >-
+          Are user and entity activity logs collected?
+      - id: visibility-traditional-privileged
+        stage: traditional
+        prompt: >-
+          Do those logs include activity of privileged credentials?
+      - id: visibility-traditional-manual
+        stage: traditional
+        prompt: >-
+          Is some routine manual analysis of user or entity activity performed?
+      - id: visibility-initial-automated
+        stage: initial
+        prompt: >-
+          Is some automated analysis performed on user or entity activity logs?
+      - id: visibility-initial-log-types
+        stage: initial
+        prompt: >-
+          Is more than one activity-log type collected so that correlation is
+          possible, even if correlation is still limited?
+      - id: visibility-advanced-correlation
+        stage: advanced
+        prompt: >-
+          Is automated analysis performed across some user and entity activity
+          log types, not only within a single log?
+      - id: visibility-advanced-gap-closure
+        stage: advanced
+        prompt: >-
+          Has collection been expanded to close identified gaps in identity
+          visibility?
+      - id: visibility-optimal-awareness
+        stage: optimal
+        prompt: >-
+          Does identity visibility give the agency situational awareness across
+          the enterprise, rather than a set of disconnected log reviews?
+      - id: visibility-optimal-behavior
+        stage: optimal
+        prompt: >-
+          Does automated analysis include behavior-based analytics over user
+          activity?
+
+  - id: automation_orchestration
+    name: Automation and Orchestration
+    kind: cross_cutting
+    summary: >-
+      Identity lifecycle orchestration from manual joiner-mover-leaver review
+      to behavior-driven automation across environments.
+    reading_note: >-
+      The published Advanced sentence says the agency manually orchestrates
+      privileged user identities and also automates orchestration of all
+      identities with integration across environments. The indicators follow
+      the more specific clause: privileged users may remain on an explicit
+      manual process at Advanced, other populations are automated, and
+      integration spans in-scope environments. Optimal is the stage at which
+      all identities, including privileged users, are automated.
+    criteria:
+      traditional: >-
+        Agency manually orchestrates (onboards, offboards, and disables)
+        self-managed identities (users and entities), with little integration,
+        and performs regular review.
+      initial: >-
+        Agency manually orchestrates privileged and external identities and
+        automates orchestration of non-privileged users and of self-managed
+        entities.
+      advanced: >-
+        Agency manually orchestrates privileged user identities and automates
+        orchestration of all identities with integration across all
+        environments.
+      optimal: >-
+        Agency automates orchestration of all identities with full integration
+        across all environments based on behaviors, enrollments, and
+        deployment needs.
+    indicators:
+      - id: automation-traditional-lifecycle
+        stage: traditional
+        prompt: >-
+          Is there a defined process to onboard, offboard, and disable
+          self-managed user and entity identities?
+      - id: automation-traditional-review
+        stage: traditional
+        prompt: >-
+          Are self-managed identities reviewed on a regular cycle?
+      - id: automation-initial-nonprivileged
+        stage: initial
+        prompt: >-
+          Is orchestration of non-privileged users automated?
+      - id: automation-initial-entities
+        stage: initial
+        prompt: >-
+          Is orchestration of self-managed non-person entities automated?
+      - id: automation-initial-privileged-external-process
+        stage: initial
+        prompt: >-
+          Is there a defined orchestration process for privileged identities
+          and for external identities, even if that process is still manual?
+      - id: automation-advanced-privileged-process
+        stage: advanced
+        prompt: >-
+          Do privileged user identities have an explicit orchestration process
+          that the agency operates, whether that process is still manual or
+          already automated?
+      - id: automation-advanced-others-automated
+        stage: advanced
+        prompt: >-
+          Is orchestration automated for identity populations other than
+          privileged users?
+      - id: automation-advanced-integrated
+        stage: advanced
+        prompt: >-
+          Is identity orchestration integrated across all in-scope environments?
+      - id: automation-optimal-all-automated
+        stage: optimal
+        prompt: >-
+          Is orchestration automated for all identities, including privileged
+          users?
+      - id: automation-optimal-behavior-driven
+        stage: optimal
+        prompt: >-
+          Is that orchestration fully integrated across environments and driven
+          by behaviors, enrollments, or deployment needs?
+
+  - id: governance
+    name: Governance
+    kind: cross_cutting
+    summary: >-
+      Identity policy coverage and enforcement, from static mechanisms and
+      manual review to continuous, dynamic enterprise-wide policy.
+    reading_note: >-
+      These rows are the identity-context governance capability in Table 2,
+      not the enterprise-wide governance row in Table 7.
+    criteria:
+      traditional: >-
+        Agency implements identity policies (authentication, credentials,
+        access, lifecycle, etc.) with enforcement via static technical
+        mechanisms and manual review.
+      initial: >-
+        Agency defines and begins implementing identity policies for
+        enterprise-wide enforcement with minimal automation and manual updates.
+      advanced: >-
+        Agency implements identity policies for enterprise-wide enforcement
+        with automation and updates policies periodically.
+      optimal: >-
+        Agency implements and fully automates enterprise-wide identity policies
+        for all users and entities across all systems with continuous
+        enforcement and dynamic updates.
+    indicators:
+      - id: governance-traditional-policies
+        stage: traditional
+        prompt: >-
+          Are identity policies documented for authentication, credentials,
+          access, and lifecycle?
+      - id: governance-traditional-enforcement
+        stage: traditional
+        prompt: >-
+          Are those policies enforced with technical mechanisms and reviewed
+          by people?
+      - id: governance-initial-enterprise-defined
+        stage: initial
+        prompt: >-
+          Are enterprise-wide identity policies defined, rather than only
+          system-by-system documents?
+      - id: governance-initial-implementation-begun
+        stage: initial
+        prompt: >-
+          Has implementation of those enterprise-wide policies begun?
+      - id: governance-advanced-automated-enforcement
+        stage: advanced
+        prompt: >-
+          Are enterprise-wide identity policies enforced with automation?
+      - id: governance-advanced-periodic-updates
+        stage: advanced
+        prompt: >-
+          Are identity policies updated on a defined periodic cycle?
+      - id: governance-optimal-coverage
+        stage: optimal
+        prompt: >-
+          Do automated enterprise-wide identity policies cover all users and
+          entities across all in-scope systems?
+      - id: governance-optimal-dynamic
+        stage: optimal
+        prompt: >-
+          Is enforcement continuous, with policy updates applied dynamically
+          rather than only at the next review cycle?
+
+supplemental:
+  - id: application_layer_mfa
+    allow_not_applicable: false
+    prompt: >-
+      Is MFA enforced at the application layer, rather than only by
+      authenticating to the network (for example, a VPN) before reaching
+      the application?
+  - id: phishing_resistant_public_option
+    allow_not_applicable: true
+    prompt: >-
+      Where a public-facing agency system supports MFA, can the public user
+      choose a phishing-resistant authenticator? Answer not_applicable only
+      when no in-scope public system supports MFA.
+  - id: password_policy_modernized
+    allow_not_applicable: false
+    prompt: >-
+      Have password policies that require special characters, and policies
+      that require regular password rotation, been removed from in-scope
+      systems?
+  - id: device_signal_in_authorization
+    allow_not_applicable: false
+    prompt: >-
+      When the agency authorizes a user to a resource, does the decision
+      consider at least one device-level signal together with identity
+      information about the authenticated user?
+
+sequencing_notes:
+  - function: authentication
+    requires_function: identity_stores
+    requires_stage: initial
+    note: >-
+      Enterprise MFA is applied unevenly while applications still authenticate
+      against disconnected stores. Initial identity stores are the point at
+      which more than one store exists with at least minimal integration.
+  - function: access_management
+    requires_function: authentication
+    requires_stage: advanced
+    note: >-
+      Need-based and session-based access is a weak control if the session was
+      opened with a phishable factor. This crosswalk treats phishing-resistant
+      MFA as Advanced authentication.
+  - function: access_management
+    requires_function: identity_stores
+    requires_stage: initial
+    note: >-
+      An access decision needs an identity it can attach to. Initial identity
+      stores are the first stage with integration between stores.
+  - function: risk_assessments
+    requires_function: visibility_analytics
+    requires_stage: initial
+    note: >-
+      Automated identity-risk analysis needs activity logs and some automated
+      review. That combination is Initial visibility in this questionnaire.
+  - function: automation_orchestration
+    requires_function: identity_stores
+    requires_stage: initial
+    note: >-
+      Lifecycle automation across populations needs a store, or stores, that
+      can feed joiner-mover-leaver events. Initial is the first stage with
+      more than one store and some integration.

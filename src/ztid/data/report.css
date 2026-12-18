@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --paper: #f7f4ef;
+  --card: #fffdf9;
+  --line: #ddd6c8;
+  --navy: #1b3348;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 2.5rem 1.4rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; color: var(--navy); }
+h1 { font-size: 2rem; margin-bottom: 0.6rem; }
+h2 { margin-top: 2.4rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.eyebrow { letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-size: 0.78rem; }
+.banner { padding: 0.8rem 1rem; border-radius: 6px; }
+.fictional { background: #f3e2c4; border: 1px solid #c49a4a; }
+.reference { background: #e7eef3; border: 1px solid #8aa4b8; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.meta div { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.9rem; }
+dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+dd { margin: 0.2rem 0 0; }
+table { width: 100%; border-collapse: collapse; background: var(--card); margin: 1rem 0 1.4rem; }
+caption { text-align: left; font-weight: 650; padding: 0.4rem 0; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; }
+th { background: #efeae2; }
+blockquote { margin: 0.4rem 0 1rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--navy); }
+.cite, .note { color: var(--muted); }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 1rem 0.8rem; margin: 0.8rem 0 1rem; }
+.stage, .status { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.85rem; color: #fff; }
+.stage.below_traditional { background: #5c5346; }
+.stage.traditional { background: #8d5a2b; }
+.stage.initial { background: #1f5f78; }
+.stage.advanced { background: #1d6b4f; }
+.stage.optimal { background: #243e73; }
+.status.met { background: #1d6b4f; }
+.status.partial { background: #8d5a2b; }
+.status.not_met { background: #7a2e2e; }
+.status.not_applicable { background: #5c5346; }
+footer { margin-top: 2rem; color: var(--muted); }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
+@media print {
+  body { background: #fff; max-width: none; }
+  .banner, article, .meta div, table { break-inside: avoid; }
+}

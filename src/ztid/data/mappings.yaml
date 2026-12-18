@@ -1,0 +1,1058 @@
+# Crosswalks from Identity-pillar functions to external publications.
+# Control identifiers were checked against the NIST OSCAL catalog for
+# SP 800-53 Rev. 5, release 5.2.0. They are not invented.
+# Rationales are this toolkit's engineering notes. A listed control is related.
+# It is not a baseline selection, a tailoring decision, or evidence that the
+# control is implemented.
+
+catalog:
+  publication: NIST Special Publication 800-53, Revision 5
+  publication_title: >-
+    Security and Privacy Controls for Information Systems and Organizations
+  doi: https://doi.org/10.6028/NIST.SP.800-53r5
+  csrc: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  oscal: https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-53/rev5
+  oscal_release: "5.2.0"
+  identifier_note: >-
+    Identifiers use the unpadded form from the Rev. 5 publication (IA-2).
+    The OSCAL catalog also publishes zero-padded labels (IA-02).
+  release_note: >-
+    IA-13 and IA-13(2) were added in release 5.1.1 on November 7, 2023, are
+    present in release 5.2.0, and were not selected in an SP 800-53B baseline
+    in the release 5.1.1 FAQ. NIST said agencies already on Rev. 5 may defer
+    that patch until release 6.0.0. Every other identifier in this file appears
+    in the September 2020 publication, which includes updates as of December 10, 2020.
+  title_note: >-
+    Titles match the OSCAL 5.2.0 title field, except IA-2(6). OSCAL stores
+    that title as "Access to Accounts —separate Device". The Rev. 5 heading
+    is "ACCESS TO ACCOUNTS — SEPARATE DEVICE", and this file uses
+    "Access to Accounts — Separate Device".
+
+controls:
+  - id: IA-1
+    title: Policy and Procedures
+    family: IA
+    links:
+      - function: governance
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-1 is the policy-and-procedures control for the identification and
+          authentication family. It is related to identity governance. It does
+          not set a maturity stage.
+
+  - id: IA-2
+    title: Identification and Authentication (Organizational Users)
+    family: IA
+    links:
+      - function: authentication
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-2 requires the organization to uniquely identify and authenticate
+          organizational users. It is the base control for Authentication.
+          Phishing resistance and continuous validation are not part of the
+          base control statement.
+
+  - id: IA-2(1)
+    title: Multi-factor Authentication to Privileged Accounts
+    family: IA
+    links:
+      - function: authentication
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          IA-2(1) requires multi-factor authentication to privileged accounts.
+          CISA Initial authentication is where MFA becomes the practice. The
+          enhancement does not require the factor to be phishing-resistant.
+
+  - id: IA-2(2)
+    title: Multi-factor Authentication to Non-privileged Accounts
+    family: IA
+    links:
+      - function: authentication
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          IA-2(2) extends multi-factor authentication to non-privileged
+          accounts. It is the paired enhancement to IA-2(1) for the MFA step
+          in Table 2. It does not require phishing-resistant authenticators.
+
+  - id: IA-2(6)
+    title: Access to Accounts — Separate Device
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-2(6) requires one authentication factor to come from a device
+          separate from the system being accessed. Separate-device factors are
+          related to phishing-resistant designs. The enhancement is not the
+          M-22-09 definition of phishing resistance.
+
+  - id: IA-2(8)
+    title: Access to Accounts — Replay Resistant
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-2(8) requires replay-resistant authentication. Replay resistance
+          is one property of stronger authenticators. M-22-09 defines
+          phishing-resistant authentication separately, as resistance to
+          disclosure of secrets to a counterfeit site.
+
+  - id: IA-2(10)
+    title: Single Sign-on
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          IA-2(10) is the single sign-on enhancement. Table 2 names single
+          sign-on as the example of minimal integration at Initial identity
+          stores.
+
+  - id: IA-2(12)
+    title: Acceptance of PIV Credentials
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-2(12) covers acceptance of PIV credentials. Table 2 names PIV,
+          with FIDO2, in the Advanced authentication statement. Acceptance of
+          PIV is not the same as continuous validation.
+
+  - id: IA-3
+    title: Device Identification and Authentication
+    family: IA
+    links:
+      - function: access_management
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          IA-3 requires identification and authentication of devices before a
+          connection. It is related to the M-22-09 action that an authorization
+          decision consider a device-level signal with identity. Device
+          identification is not, by itself, that authorization signal, and the
+          Devices pillar owns device posture.
+
+  - id: IA-4
+    title: Identifier Management
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-4 covers management of identifiers for individuals, devices, and
+          services. It is the control family home for an identity store. It
+          does not require stores to be consolidated.
+
+  - id: IA-4(5)
+    title: Dynamic Management
+    family: IA
+    links:
+      - function: automation_orchestration
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-4(5) addresses dynamic management of identifiers. It is related
+          to automated orchestration. Dynamic identifier management is not the
+          same as behavior-driven joiner-mover-leaver across every environment.
+
+  - id: IA-4(6)
+    title: Cross-organization Management
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-4(6) covers identifier management across organizations. It is
+          related to integrating stores with partners, which Table 2 places
+          at Optimal, with consolidation beginning at Advanced.
+
+  - id: IA-4(9)
+    title: Attribute Maintenance and Protection
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-4(9) requires attributes of identified individuals, devices, and
+          services to be maintained in protected central storage. Attribute
+          integration is the Advanced identity-store step beyond a sign-on
+          redirect.
+
+  - id: IA-5
+    title: Authenticator Management
+    family: IA
+    links:
+      - function: authentication
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-5 covers the lifecycle of authenticators. Password, public-key,
+          and federated credentials used by the Authentication function are
+          managed here. The base control does not ban password rotation.
+
+  - id: IA-5(1)
+    title: Password-based Authentication
+    family: IA
+    links:
+      - function: authentication
+        stages: [traditional, initial]
+        rationale: >-
+          IA-5(1) is the password-based authenticator enhancement, including
+          composition and change rules the organization defines. M-22-09 tells
+          agencies to remove special-character requirements and regular
+          rotation, and it cites SP 800-63B. IA-5(1) is where that discussion
+          lands. The enhancement text is not a copy of the memo.
+
+  - id: IA-5(2)
+    title: Public Key-based Authentication
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-5(2) covers public-key authenticators. PIV and WebAuthn-class
+          authenticators named by CISA at Advanced authentication are
+          public-key designs. The enhancement does not name FIDO2.
+
+  - id: IA-5(9)
+    title: Federated Credential Management
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-5(9) covers federated credentials. Federation is one way to
+          integrate hosted and partner stores. Federation alone does not meet
+          the Optimal statement that stores are integrated where appropriate.
+
+  - id: IA-8
+    title: Identification and Authentication (Non-organizational Users)
+    family: IA
+    links:
+      - function: authentication
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          IA-8 covers users who are not organizational users under IA-2.
+          M-22-09's phishing-resistant MFA action names partners as well as
+          staff and contractors. Whether a contractor is an organizational
+          user is an agency scoping decision, not something this crosswalk
+          decides.
+
+  - id: IA-8(1)
+    title: Acceptance of PIV Credentials from Other Agencies
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-8(1) covers accepting another agency's PIV credential. It supports
+          the PIV path named in Advanced authentication when the holder is from
+          outside the agency.
+
+  - id: IA-8(2)
+    title: Acceptance of External Authenticators
+    family: IA
+    links:
+      - function: authentication
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-8(2) covers acceptance of external authenticators under a defined
+          policy. It is related to partner and public authentication. It does
+          not require those authenticators to be phishing-resistant.
+
+  - id: IA-8(4)
+    title: Use of Defined Profiles
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-8(4) requires conformant profiles for identity assertions used
+          across organizational boundaries. It is related to secure integration
+          of hosted and partner identity, not to a local on-premises store alone.
+
+  - id: IA-10
+    title: Adaptive Authentication
+    family: IA
+    links:
+      - function: risk_assessments
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-10 requires supplemental authentication under defined circumstances,
+          including suspicious behavior. It is related to identity-risk analysis
+          that changes access. Adaptive authentication is not real-time
+          continuous protection by itself.
+
+  - id: IA-11
+    title: Re-authentication
+    family: IA
+    links:
+      - function: authentication
+        stages: [optimal]
+        rationale: >-
+          IA-11 requires re-authentication under organization-defined
+          circumstances. It is the closest Rev. 5 control to Optimal
+          authentication, which validates identity continuously rather than
+          only at the initial grant. Re-authentication on a schedule is not
+          the same as continuous validation.
+
+  - id: IA-12
+    title: Identity Proofing
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-12 requires identity proofing before accounts are issued, resolution
+          to a unique individual, and collection, validation, and verification
+          of evidence. A store is only as sound as the proofing that filled it.
+          The control cites SP 800-63-3 for assurance levels. This toolkit does
+          not score those levels.
+
+  - id: IA-12(2)
+    title: Identity Evidence
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          IA-12(2) requires evidence of identification at registration. It
+          supports the identity-proofing side of an identity store.
+
+  - id: IA-12(6)
+    title: Accept Externally-proofed Identities
+    family: IA
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-12(6) covers accepting identities proofed elsewhere at a defined
+          assurance level. It is related to partner and cross-agency stores,
+          which Table 2 brings in as integration matures.
+
+  - id: IA-13
+    title: Identity Providers and Authorization Servers
+    family: IA
+    added_in: >-
+      Added in SP 800-53 release 5.1.1 (November 7, 2023). Present in release
+      5.2.0. Not selected in an SP 800-53B baseline in the 5.1.1 FAQ. Agencies
+      already on Rev. 5 may defer it until release 6.0.0.
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-13 says to employ identity providers and authorization servers to
+          manage user, device, and non-person-entity identities, attributes,
+          and access rights. It is directly related to a consolidated enterprise
+          identity service. It is not a baseline requirement.
+
+  - id: IA-13(2)
+    title: Verification of Identity Assertions and Access Tokens
+    family: IA
+    added_in: >-
+      Enhancement added with IA-13 in release 5.1.1 (November 7, 2023).
+      Same deferral note as IA-13.
+    links:
+      - function: identity_stores
+        stages: [advanced, optimal]
+        rationale: >-
+          IA-13(2) requires the source and integrity of identity assertions and
+          access tokens to be verified before access. Integrated stores that
+          issue tokens need that verification. Listing it is not a finding that
+          the enhancement is selected.
+
+  - id: AC-1
+    title: Policy and Procedures
+    family: AC
+    links:
+      - function: governance
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-1 is the policy-and-procedures control for access control. Identity
+          governance in Table 2 explicitly includes access policy.
+
+  - id: AC-2
+    title: Account Management
+    family: AC
+    links:
+      - function: identity_stores
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-2 is account management: creating, enabling, modifying, disabling,
+          and removing accounts. It is the operational control behind an
+          identity store.
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-2 also covers the account types and access authorizations that
+          Access Management grants, reviews, and removes.
+
+  - id: AC-2(1)
+    title: Automated System Account Management
+    family: AC
+    links:
+      - function: automation_orchestration
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          AC-2(1) requires automated mechanisms to manage system accounts.
+          Table 2 moves non-privileged and entity orchestration to automation
+          at Initial and widens that automation later.
+
+  - id: AC-2(2)
+    title: Automated Temporary and Emergency Account Management
+    family: AC
+    links:
+      - function: automation_orchestration
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-2(2) automates temporary and emergency accounts, including
+          removal when the window ends. It is related to expiring and
+          just-in-time privileged access, implemented as orchestration.
+
+  - id: AC-2(3)
+    title: Disable Accounts
+    family: AC
+    links:
+      - function: automation_orchestration
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-2(3) requires disabling accounts after a defined period of
+          inactivity and when users leave or change roles. M-22-09 uses prompt
+          disablement of departing employees as a reason to consolidate
+          identity. The enhancement is the disablement outcome, not the
+          architecture.
+
+  - id: AC-2(4)
+    title: Automated Audit Actions
+    family: AC
+    links:
+      - function: visibility_analytics
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          AC-2(4) requires automated audit of account actions. It feeds the
+          activity logs that identity visibility analyzes.
+
+  - id: AC-2(6)
+    title: Dynamic Privilege Management
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-2(6) addresses dynamic privilege management. It is related to
+          need-based, session-based, and just-in-time access. Dynamic privilege
+          is not automatically just-enough access.
+
+  - id: AC-2(7)
+    title: Privileged User Accounts
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-2(7) covers establishment and management of privileged user
+          accounts. Table 2 keeps privileged access inside every Access
+          Management stage rather than treating it as a separate program.
+
+  - id: AC-2(8)
+    title: Dynamic Account Management
+    family: AC
+    links:
+      - function: automation_orchestration
+        stages: [optimal]
+        rationale: >-
+          AC-2(8) covers dynamic creation, activation, management, and
+          deactivation of accounts. It is related to Optimal orchestration,
+          which is behavior-, enrollment-, and deployment-driven.
+
+  - id: AC-2(11)
+    title: Usage Conditions
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-2(11) requires accounts to be used under defined conditions.
+          Conditions on time, action, or resource are part of tailoring access
+          beyond a standing grant.
+
+  - id: AC-2(12)
+    title: Account Monitoring for Atypical Usage
+    family: AC
+    links:
+      - function: risk_assessments
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-2(12) requires monitoring accounts for atypical usage and
+          reporting it. Atypical-usage monitoring is one input to identity
+          risk. It is not real-time continuous protection by itself.
+
+  - id: AC-2(13)
+    title: Disable Accounts for High-risk Individuals
+    family: AC
+    links:
+      - function: risk_assessments
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-2(13) requires disabling accounts of individuals who present
+          defined significant risks, within a defined time. It is a response
+          activity of the kind Advanced risk assessment is meant to inform.
+
+  - id: AC-3
+    title: Access Enforcement
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-3 requires approved authorizations to be enforced. Access
+          Management is the identity function that decides those authorizations.
+
+  - id: AC-3(7)
+    title: Role-based Access Control
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial]
+        rationale: >-
+          AC-3(7) is role-based access control. M-22-09 describes RBAC as the
+          common federal pattern of static roles, and says a zero trust
+          architecture should also support finer, dynamic permissions. RBAC
+          remains a real control. It aligns here with standing and expiring
+          access, not with Optimal just-enough access.
+
+  - id: AC-3(8)
+    title: Revocation of Access Authorizations
+    family: AC
+    links:
+      - function: access_management
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          AC-3(8) requires revocation of access authorizations. Expiring access
+          at Initial, and just-in-time access at Optimal, both depend on
+          revocation actually happening.
+
+  - id: AC-3(13)
+    title: Attribute-based Access Control
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-3(13) is attribute-based access control. M-22-09 points to ABAC,
+          as described in SP 800-162, for permissions defined by attributes of
+          the subject, object, and environment. It is related to access tailored
+          to actions and resources. Deploying ABAC is not required by the Table
+          2 sentence.
+
+  - id: AC-3(14)
+    title: Individual Access
+    family: AC
+    links:
+      - function: access_management
+        stages: [optimal]
+        rationale: >-
+          AC-3(14) addresses individual access mechanisms. It is related to
+          just-enough access tailored to an individual action and resource,
+          as distinct from access inherited only from a shared role.
+
+  - id: AC-5
+    title: Separation of Duties
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-5 requires separation of duties for individuals. It constrains
+          how Access Management may combine privileges. It is not a maturity
+          stage.
+
+  - id: AC-6
+    title: Least Privilege
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-6 is least privilege. CISA's Section 5 guiding criteria move least
+          privilege from provisioning-time (Traditional) to dynamic,
+          just-enough privilege (Optimal). The control is the outcome those
+          stages approach. CISA cites AC-6 in the maturity-model introduction.
+      - function: governance
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          Least privilege is also an identity policy outcome. Governance is
+          where that policy is written and enforced.
+
+  - id: AC-6(1)
+    title: Authorize Access to Security Functions
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-6(1) requires explicit authorization for access to security
+          functions. It is part of tailoring privileged access to specific
+          actions rather than a standing administrator grant.
+
+  - id: AC-6(2)
+    title: Non-privileged Access for Nonsecurity Functions
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-6(2) requires non-privileged accounts or roles for nonsecurity
+          functions. It keeps ordinary work off privileged accounts, which
+          every Access Management stage in Table 2 still has to cover.
+
+  - id: AC-6(5)
+    title: Privileged Accounts
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-6(5) restricts privileged accounts to specific organization-defined
+          roles or personnel. It pairs with AC-2(7) for the privileged half of
+          Access Management.
+
+  - id: AC-6(7)
+    title: Review of User Privileges
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced]
+        rationale: >-
+          AC-6(7) requires review of privileges to validate the need for them.
+          Traditional access uses periodic review. Later stages add expiration
+          and session scope. The enhancement is the review, not just-in-time
+          removal.
+
+  - id: AC-6(9)
+    title: Log Use of Privileged Functions
+    family: AC
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-6(9) requires logging the use of privileged functions. Table 2's
+          Traditional visibility statement singles out privileged credentials.
+
+  - id: AC-6(10)
+    title: Prohibit Non-privileged Users from Executing Privileged Functions
+    family: AC
+    links:
+      - function: access_management
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-6(10) prevents non-privileged users from executing privileged
+          functions. It is an enforcement companion to least privilege inside
+          Access Management.
+
+  - id: AC-7
+    title: Unsuccessful Logon Attempts
+    family: AC
+    links:
+      - function: authentication
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AC-7 limits unsuccessful logon attempts. It hardens the authentication
+          event. It is not multi-factor authentication and it is not
+          phishing resistance.
+
+  - id: AC-16
+    title: Security and Privacy Attributes
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-16 covers associating security and privacy attributes with users,
+          objects, and actions. Attribute-tailored access at Advanced and
+          Optimal depends on those attributes existing and being reliable.
+
+  - id: AC-24
+    title: Access Control Decisions
+    family: AC
+    links:
+      - function: access_management
+        stages: [advanced, optimal]
+        rationale: >-
+          AC-24 requires organization-defined access control decisions to be
+          applied to each access request before access is enforced. It matches
+          the per-request decision that session-based and just-in-time access
+          need. SP 800-207 describes the same decision at the policy enforcement
+          point.
+
+  - id: AU-1
+    title: Policy and Procedures
+    family: AU
+    links:
+      - function: governance
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-1 is the policy-and-procedures control for audit and
+          accountability. Identity governance that requires activity logging
+          rests on it.
+
+  - id: AU-2
+    title: Event Logging
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-2 requires that the events to be logged are defined and that
+          logging happens. It is the base control for identity visibility.
+
+  - id: AU-2(4)
+    title: Privileged Functions
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-2(4) includes privileged functions among logged events. It aligns
+          with Table 2's emphasis on privileged-credential activity.
+
+  - id: AU-3
+    title: Content of Audit Records
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-3 specifies what an audit record contains. Identity analysis
+          cannot correlate what the record does not hold. The control does not
+          require behavior-based analytics.
+
+  - id: AU-6
+    title: Audit Record Review, Analysis, and Reporting
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-6 requires review, analysis, and reporting of audit records.
+          Table 2 moves that work from routine manual analysis to automated
+          and behavior-based analysis.
+      - function: risk_assessments
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          Identity-risk determinations use the analysis AU-6 describes. Manual
+          review supports Initial risk. Automated analysis supports Advanced
+          and Optimal risk.
+
+  - id: AU-6(1)
+    title: Automated Process Integration
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [initial, advanced, optimal]
+        rationale: >-
+          AU-6(1) integrates audit review with automated mechanisms. It is
+          related to the automated analysis that begins at Initial visibility
+          and widens later.
+
+  - id: AU-6(3)
+    title: Correlate Audit Record Repositories
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [advanced, optimal]
+        rationale: >-
+          AU-6(3) correlates audit repositories. Table 2's Initial visibility
+          statement still has limited correlation. Advanced is where automated
+          analysis crosses log types. This enhancement is related to that step,
+          not proof that correlation is enterprise-wide.
+
+  - id: AU-6(5)
+    title: Integrated Analysis of Audit Records
+    family: AU
+    links:
+      - function: risk_assessments
+        stages: [advanced, optimal]
+        rationale: >-
+          AU-6(5) integrates analysis of audit records with vulnerability and
+          performance information. Combined signals are an input to dynamic
+          identity-risk rules. The enhancement does not require real-time
+          enforcement.
+
+  - id: AU-12
+    title: Audit Record Generation
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [traditional, initial, advanced, optimal]
+        rationale: >-
+          AU-12 requires the system to generate the audit records defined for
+          it. Collection in the visibility function depends on generation.
+
+  - id: AU-12(1)
+    title: System-wide and Time-correlated Audit Trail
+    family: AU
+    links:
+      - function: visibility_analytics
+        stages: [advanced, optimal]
+        rationale: >-
+          AU-12(1) calls for a system-wide, time-correlated audit trail. It is
+          related to enterprise situational awareness. A time-correlated trail
+          is not behavior-based analytics.
+
+tenets:
+  - number: 1
+    name: Resources
+    statement: >-
+      All data sources and computing services are considered resources.
+    citation: >-
+      NIST SP 800-207, Zero Trust Architecture, Section 2.1, tenet 1
+      (August 2020). https://doi.org/10.6028/NIST.SP.800-207
+    links:
+      - function: identity_stores
+        rationale: >-
+          Services and non-person entities are resources under tenet 1, so the
+          identity store has to be able to represent them, not only people.
+          CISA's identity definition includes non-person entities.
+
+  - number: 2
+    name: Communication and location
+    statement: >-
+      All communication is secured regardless of network location.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 2 (August 2020). The tenet adds that
+      network location alone does not imply trust and that communication
+      provides source authentication.
+    links:
+      - function: authentication
+        rationale: >-
+          Tenet 2 says trust is not implied by sitting on an enterprise
+          network, and it calls for source authentication. That is why the
+          Traditional authentication indicator refuses location-only access.
+          The rest of tenet 2 is about protecting the communication itself,
+          which is outside the Identity pillar.
+
+  - number: 3
+    name: Per-session access
+    statement: >-
+      Access to individual enterprise resources is granted on a per-session
+      basis.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 3 (August 2020). The tenet adds least
+      privilege for the task and says access to one resource does not grant
+      access to another.
+    links:
+      - function: access_management
+        rationale: >-
+          Tenet 3 is the per-session, least-privilege grant. Table 2 reaches
+          it at Advanced (need-based and session-based) and Optimal
+          (just-in-time and just-enough). A standing periodic review is not
+          per-session access.
+
+  - number: 4
+    name: Dynamic policy
+    statement: >-
+      Access to resources is determined by dynamic policy—including the
+      observable state of client identity, application/service, and the
+      requesting asset—and may include other behavioral and environmental
+      attributes.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 4 (August 2020).
+    links:
+      - function: authentication
+        rationale: >-
+          Tenet 4 includes the observable state of client identity in the
+          access policy. Attribute checks at Initial authentication, and
+          phishing-resistant identity at Advanced, are identity inputs to
+          that policy.
+      - function: risk_assessments
+        rationale: >-
+          Tenet 4 allows behavioral and environmental attributes in policy.
+          Identity-risk analysis is how those observations become a decision.
+      - function: access_management
+        rationale: >-
+          Tenet 4 is the policy that Access Management enforces. M-22-09's
+          device-level signal sits in the "requesting asset" part of this
+          tenet and is only partly an identity question.
+      - function: governance
+        rationale: >-
+          The policy in tenet 4 has to be defined and enforced. That is the
+          identity governance function in Table 2.
+
+  - number: 5
+    name: Asset posture
+    statement: >-
+      The enterprise monitors and measures the integrity and security posture
+      of all owned and associated assets.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 5 (August 2020). No asset is
+      inherently trusted.
+    links:
+      - function: risk_assessments
+        rationale: >-
+          Tenet 5 says posture is evaluated when a resource is requested.
+          Identity risk is the subject half of that evaluation. Asset posture
+          itself belongs to the Devices pillar.
+
+  - number: 6
+    name: Dynamic authentication and authorization
+    statement: >-
+      All resource authentication and authorization are dynamic and strictly
+      enforced before access is allowed.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 6 (August 2020). The discussion
+      expects ICAM, includes MFA for some or all resources, and describes
+      reauthentication and reauthorization during a transaction.
+    links:
+      - function: authentication
+        rationale: >-
+          Tenet 6 is the authentication half of dynamic, enforced access,
+          including MFA and reauthentication. Optimal authentication in Table
+          2 is the continuous case. Initial MFA is a step toward it, not the
+          tenet completed.
+      - function: access_management
+        rationale: >-
+          Tenet 6 is also the authorization half: decisions are enforced
+          before access and may be revisited during the transaction.
+      - function: automation_orchestration
+        rationale: >-
+          SP 800-207 says an enterprise implementing the tenet would be
+          expected to have ICAM in place. Orchestration is how those identity
+          records stay current enough for the decision to be enforced.
+
+  - number: 7
+    name: Collected state improves posture
+    statement: >-
+      The enterprise collects as much information as possible about the
+      current state of assets, network infrastructure and communications and
+      uses it to improve its security posture.
+    citation: >-
+      NIST SP 800-207, Section 2.1, tenet 7 (August 2020).
+    links:
+      - function: visibility_analytics
+        rationale: >-
+          Tenet 7 is collection and use of current-state information. Identity
+          visibility is the identity-pillar share of that collection. The tenet
+          also covers assets and network state, which this pillar does not score.
+      - function: governance
+        rationale: >-
+          SP 800-207 says the collected information should improve policy
+          creation and enforcement. Dynamic policy updates at Optimal
+          governance are that use. Collection without a policy change does
+          not finish the tenet.
+
+m22_actions:
+  - id: centralized-identity
+    title: Centralized identity management
+    statement: >-
+      Agencies must employ centralized identity management systems for agency
+      users that can be integrated into applications and common platforms.
+    citation: >-
+      OMB Memorandum M-22-09, Moving the U.S. Government Toward Zero Trust
+      Cybersecurity Principles, January 26, 2022, Section III.A, Identity,
+      Action 1. https://www.whitehouse.gov/wp-content/uploads/2022/01/m-22-09.pdf
+    rule:
+      type: stage_ladder
+      function: identity_stores
+      met: advanced
+      partial: initial
+    note: >-
+      Advanced identity stores are where consolidation and integration begin.
+      Initial, a mix of stores with minimal integration such as single sign-on,
+      is partial. The memo also describes enterprise identity as the practical
+      way to disable departing users promptly. If automation is still below
+      Initial, the report says so beside this action. That note does not by
+      itself change the status.
+
+  - id: application-layer-mfa
+    title: MFA at the application layer
+    statement: >-
+      Agencies must use strong MFA throughout their enterprise. MFA must be
+      enforced at the application layer, instead of the network layer.
+    citation: >-
+      OMB M-22-09, Section III.A, Identity, Action 2, first two bullets.
+    rule:
+      type: supplemental
+      supplemental: application_layer_mfa
+    note: >-
+      This action is the enforcement point. Whether the factor is
+      phishing-resistant is the next action. A VPN login alone does not meet
+      the memo.
+
+  - id: phishing-resistant-workforce
+    title: Phishing-resistant MFA for staff, contractors, and partners
+    statement: >-
+      For agency staff, contractors, and partners, phishing-resistant MFA is
+      required.
+    citation: >-
+      OMB M-22-09, Section III.A, Identity, Action 2. The memo defines
+      phishing-resistant authentication as processes designed to detect and
+      prevent disclosure of authentication secrets and outputs to a website or
+      application masquerading as a legitimate system. It names PIV and
+      WebAuthn, and it says agencies must discontinue SMS, voice, one-time
+      codes, and push for routine self-service access by those users.
+    rule:
+      type: stage_and_signal
+      function: authentication
+      met_stage: advanced
+      partial_stage: initial
+      supplemental: application_layer_mfa
+    note: >-
+      Met only when authentication has reached Advanced, the stage at which
+      phishing-resistant MFA for identities has begun, and the application-layer
+      answer is yes. Initial MFA is partial at best: the memo's examples of
+      phishable methods are still allowed by the Initial stage statement.
+      Advanced without application-layer enforcement is partial, because the
+      memo refuses network-only MFA. "Begins to" in Table 2 is not a coverage
+      attestation. Confirm the populations separately.
+
+  - id: phishing-resistant-public-option
+    title: Phishing-resistant option for public users
+    statement: >-
+      For public users, phishing-resistant MFA must be an option.
+    citation: >-
+      OMB M-22-09, Section III.A, Identity, Action 2. The memo later says
+      public-facing systems that support MFA must give users the option of
+      phishing-resistant authentication. It points to WebAuthn-based approaches
+      such as security keys.
+    rule:
+      type: supplemental
+      supplemental: phishing_resistant_public_option
+    note: >-
+      SP 800-207 says its tenets are not aimed at anonymous public business.
+      M-22-09 still sets this public-MFA requirement, so it is a supplemental
+      question rather than an Identity-pillar stage. Use not_applicable only
+      when no in-scope public system supports MFA.
+
+  - id: password-policy
+    title: Password composition and rotation
+    statement: >-
+      Password policies must not require use of special characters or regular
+      rotation.
+    citation: >-
+      OMB M-22-09, Section III.A, Identity, Action 2, final bullet. The memo
+      says this is consistent with SP 800-63B and directs agencies to remove
+      those policies from all systems. It says removal should not wait on
+      other protections.
+    rule:
+      type: supplemental
+      supplemental: password_policy_modernized
+    note: >-
+      IA-5(1) is the related authenticator-management enhancement. The memo,
+      not the enhancement text, is the source of the prohibition. This toolkit
+      does not score SP 800-63B authenticator assurance levels.
+
+  - id: device-signal
+    title: Device signal with identity
+    statement: >-
+      When authorizing users to access resources, agencies must consider at
+      least one device-level signal alongside identity information about the
+      authenticated user.
+    citation: >-
+      OMB M-22-09, Section III.A, Identity, Action 3.
+    rule:
+      type: supplemental
+      supplemental: device_signal_in_authorization
+    note: >-
+      The signal is an authorization input. It depends on the Devices pillar
+      for inventory and posture, which this toolkit does not score. IA-3 is
+      the related identification control and is not a substitute for the signal.

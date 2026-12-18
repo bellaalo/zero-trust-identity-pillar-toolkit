@@ -1,0 +1,150 @@
+# Fictional self-assessment for the reference toolkit.
+# Riverbend Federal Services is not a real agency. Do not treat this file as
+# an assessment of any organization.
+
+schema_version: 1
+metadata:
+  organization_name: Riverbend Federal Services
+  organizational_unit: Office of the Chief Information Officer
+  assessment_date: "2026-03-18"
+  assessor_role: Identity program assessor (fictional)
+  scope: >-
+    Enterprise workforce identities, contractor and partner identities that use
+    agency applications, and non-person entities used by agency systems.
+    National security systems are out of scope. The public benefits portal is
+    in scope only for the public-authentication question.
+  fictional: true
+  narrative: >-
+    Invented input for the reference toolkit. Any resemblance to a real agency,
+    system, or person is accidental.
+supplemental:
+  application_layer_mfa: partial
+  phishing_resistant_public_option: no
+  password_policy_modernized: no
+  device_signal_in_authorization: partial
+functions:
+  authentication:
+    target_stage: advanced
+    evidence: >-
+      Workforce sign-in to the primary single sign-on broker uses a password
+      plus either a push prompt or a one-time code. Contractor sign-in is
+      refused outside the United States and outside local business hours.
+      Identity-operations administrators use agency PIV in production. There
+      is no funded effort to move the rest of the workforce, contractors, or
+      partners to phishing-resistant MFA. A 40-person FIDO2 security-key pilot
+      is voluntary and is not required for any population. Most business
+      applications are reached only after a VPN login.
+    responses:
+      auth-traditional-authenticator: yes
+      auth-traditional-not-location-only: yes
+      auth-initial-mfa: yes
+      auth-initial-attributes: yes
+      auth-advanced-phishing-resistant: yes
+      auth-advanced-all-identities: no
+      auth-advanced-passwordless: partial
+      auth-optimal-continuous: no
+      auth-optimal-session-response: no
+  identity_stores:
+    target_stage: advanced
+    evidence: >-
+      The agency operates an on-premises directory and a hosted cloud identity
+      provider. Single sign-on reaches about half of enterprise applications.
+      The other half keeps local accounts. A consolidation project has a
+      charter and a pilot group, and it does not yet exchange attributes
+      between the two stores. Partner agencies are not connected.
+    responses:
+      stores-traditional-authoritative: yes
+      stores-initial-mixed: yes
+      stores-initial-integration: yes
+      stores-advanced-consolidate: partial
+      stores-advanced-integrate: no
+      stores-optimal-partners: no
+      stores-optimal-consumable: no
+  risk_assessments:
+    target_stage: advanced
+    evidence: >-
+      The service desk sometimes asks a manager whether a reported account
+      looks compromised before resetting it. There is no written procedure for
+      that review and no catalog of static risk rules. Sign-in logs are not
+      used to drive access or response.
+    responses:
+      risk-traditional-determination: yes
+      risk-initial-manual: partial
+      risk-initial-static-rules: no
+      risk-advanced-automated: no
+      risk-advanced-access-decisions: no
+      risk-advanced-response: no
+      risk-optimal-realtime: no
+      risk-optimal-ongoing: no
+  access_management:
+    target_stage: advanced
+    evidence: >-
+      Standard entitlements and privileged roles are requested through the
+      same workflow. Both expire, and a nightly job removes access that was
+      not renewed. Privileged roles expire every 90 days. Ordinary entitlements
+      expire annually. Access is still a standing grant for the whole period.
+      It is not scoped to a session, an individual action, or a single resource.
+    responses:
+      access-traditional-authorized: yes
+      access-traditional-periodic-review: yes
+      access-initial-expires: yes
+      access-initial-automated-review: yes
+      access-advanced-session: no
+      access-advanced-tailored: no
+      access-optimal-jit: no
+      access-optimal-jea: no
+  visibility_analytics:
+    target_stage: advanced
+    evidence: >-
+      Sign-in logs and privileged-administration logs are collected in the
+      agency SIEM. Analysts review a weekly packet by hand, and a small set of
+      alerts fires automatically. Correlation of those two log types exists as
+      a prototype dashboard used by one team. No one has a list of visibility
+      gaps, and collection has not been expanded to close any.
+    responses:
+      visibility-traditional-logs: yes
+      visibility-traditional-privileged: yes
+      visibility-traditional-manual: yes
+      visibility-initial-automated: yes
+      visibility-initial-log-types: yes
+      visibility-advanced-correlation: partial
+      visibility-advanced-gap-closure: no
+      visibility-optimal-awareness: no
+      visibility-optimal-behavior: no
+  automation_orchestration:
+    target_stage: advanced
+    evidence: >-
+      Joiner, mover, and leaver work for people is a ticket queue with a
+      documented checklist, including privileged and external identities.
+      Self-managed identities are reviewed quarterly. A script disables some
+      service accounts when an owner departs, and it does not cover creation
+      or the rest of the non-person population. Non-privileged user accounts
+      are still opened and closed by hand.
+    responses:
+      automation-traditional-lifecycle: yes
+      automation-traditional-review: yes
+      automation-initial-nonprivileged: no
+      automation-initial-entities: partial
+      automation-initial-privileged-external-process: yes
+      automation-advanced-privileged-process: no
+      automation-advanced-others-automated: no
+      automation-advanced-integrated: no
+      automation-optimal-all-automated: no
+      automation-optimal-behavior-driven: no
+  governance:
+    target_stage: optimal
+    evidence: >-
+      An enterprise identity policy covers authentication, credentials, access,
+      and lifecycle. A conditional-access baseline enforces it for applications
+      that use the cloud identity provider, and the policy is reviewed every
+      year. Several legacy applications are outside that baseline. Updates are
+      applied on the review cycle, not when conditions change.
+    responses:
+      governance-traditional-policies: yes
+      governance-traditional-enforcement: yes
+      governance-initial-enterprise-defined: yes
+      governance-initial-implementation-begun: yes
+      governance-advanced-automated-enforcement: yes
+      governance-advanced-periodic-updates: yes
+      governance-optimal-coverage: no
+      governance-optimal-dynamic: partial
