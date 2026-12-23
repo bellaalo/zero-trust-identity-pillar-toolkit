@@ -40,47 +40,20 @@ Section 5.1).
 
 ## How a run fits together
 
-```mermaid
-flowchart TD
-  subgraph inputs [Inputs]
-    Q[Questionnaire in YAML or JSON]
-    C[CISA ZTMM v2.0 Table 2 criteria]
-    X[NIST SP 800-53 Rev. 5, SP 800-207, and OMB M-22-09 crosswalks]
-  end
-  Q --> V[Validate the questionnaire]
-  C --> V
-  V --> S[Score each function]
-  S --> G[Gaps, sequencing notes, and the M-22-09 crosswalk]
-  X --> G
-  G --> MD[Markdown report]
-  G --> HTML[HTML report]
-```
+![Toolkit pipeline from questionnaire, Table 2 criteria, and published crosswalks through validation, scoring, gaps, and Markdown and HTML reports](docs/diagrams/toolkit-pipeline.png)
 
-The arrows below are a toolkit view of how the functions inform one another.
-CISA does not draw this graph. A sequencing note is used only when the
-prerequisite function is below the stage the note names.
+[Editable draw.io source](docs/diagrams/toolkit-pipeline.drawio)
 
-```mermaid
-flowchart LR
-  subgraph pillar [Identity functions]
-    Stores[Identity stores]
-    Auth[Authentication]
-    Risk[Risk assessments]
-    Access[Access management]
-  end
-  subgraph cross [Cross-cutting, identity context]
-    Auto[Automation and orchestration]
-    Vis[Visibility and analytics]
-    Gov[Governance]
-  end
-  Stores --> Auth
-  Stores --> Auto
-  Stores --> Access
-  Auth --> Access
-  Vis --> Risk
-  Gov --> Auth
-  Gov --> Access
-```
+The diagram below is a toolkit view of how the functions inform one another.
+Solid arrows are the sequencing notes in the toolkit data. Dashed arrows show
+governance as the policy context for authentication and access. CISA does not
+draw this graph. A sequencing note is used only when the prerequisite function
+is below the stage the note names. These notes are toolkit heuristics, not
+CISA dependencies.
+
+![Identity functions and identity-context capabilities, with sequencing notes and governance policy context](docs/diagrams/identity-functions.png)
+
+[Editable draw.io source](docs/diagrams/identity-functions.drawio)
 
 ## Install
 
@@ -248,8 +221,9 @@ shape of the output is visible without running the tool:
 On that input the floor is Traditional. Automation and risk assessments are
 Traditional. Authentication, identity stores, access management, and visibility
 are Initial. Governance is Advanced. None of the six M-22-09 identity actions
-is met. Phishing-resistant workforce MFA and centralized identity are partial.
-The public phishing-resistant option and the password-policy action are not met.
+is met. Centralized identity, application-layer MFA, phishing-resistant
+workforce MFA, and the device-signal action are partial. The public
+phishing-resistant option and the password-policy action are not met.
 
 ## Develop
 
